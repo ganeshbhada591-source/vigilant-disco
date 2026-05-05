@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Simran ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  overflow:hidden;
+}
+
+/* Pages */
+.page {
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  box-sizing:border-box;
+  color:white;
+}
+
+#login {background:black;}
+#page1 {background: linear-gradient(to right, #ff758c, #ff7eb3);}
+#page2 {background:#ffc1cc;}
+#page3 {background:#ffb6c1;}
+#page4 {background:#ff99ac;}
+#page5 {background:#ff4d6d;}
+
+.active {display:flex;}
+
+button, input {
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+}
+
+button {
+  background:white;
+  color:#ff4d6d;
+}
+
+input {
+  text-align:center;
+}
+
+/* Images */
+img {
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:20px;
+  margin-top:15px;
+}
+
+/* Floating hearts */
+.heart {
+  position:fixed;
+  bottom:-10px;
+  font-size:20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-100vh); opacity:0;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN PAGE -->
+<div id="login" class="page active">
+  <h2>Enter Password 💖</h2>
+  <input type="password" id="pass" placeholder="Password">
+  <button onclick="checkPass()">Enter 🔓</button>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <h1>Hey Simran ❤️</h1>
+  <p>I made something for you 💕</p>
+  <img src="sanu1.jpg">
+  <button onclick="nextPage(2)">Tap here 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h2>When I Think About You 💭</h2>
+  <p>You make everything feel better 💖✨</p>
+  <img src="sanu2.jpg">
+  <button onclick="nextPage(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h2>Something Special 💖</h2>
+  <p>
+  Being around you feels easy, like I can be myself without trying too hard.  
+  And that’s rare… and beautiful. ❤️
+  </p>
+  <img src="sanu3.jpg">
+  <button onclick="nextPage(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+  <h2>From Sanu 💕</h2>
+  <p>
+  Sanu loves you very very very very muchh ❤️😘  
+  xittei vetnu parxa haii sanii 💖
+  </p>
+  <img src="sanu1.jpg">
+  <button onclick="nextPage(5)">Last Page 💍</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+  <h1>I Love You Simran ❤️</h1>
+  <p>Forever yours 💞 – Sanu 💕</p>
+  <img src="sanu2.jpg">
+  <button onclick="nextPage(1)">Start Again 🔁</button>
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+// PASSWORD
+function checkPass() {
+  let p = document.getElementById("pass").value;
+  if(p === "simran123") {
+    showPage("page1");
+    confetti();
+    startHearts();
+  } else {
+    alert("Wrong password 😢");
+  }
+}
+
+// PAGE SWITCH
+function nextPage(num) {
+  showPage("page"+num);
+  confetti({particleCount:120, spread:80});
+}
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+// FLOATING HEARTS
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+function startHearts() {
+  setInterval(createHeart, 300);
+}
+</script>
+
+</body>
+</html>
